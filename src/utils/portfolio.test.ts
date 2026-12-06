@@ -116,11 +116,23 @@ import {
   computeServiceCardUnfold,
   computeServiceListShiftY,
 } from './servicesStackMath';
-import { PRICING_PLANS, SERVICES } from '../data/portfolio';
+import { PRICING_PLANS, PROJECTS, SERVICES } from '../data/portfolio';
 
 test('SERVICES includes 6 cards ending with AI Agents for Your Business', () => {
   assert.equal(SERVICES.length, 6);
   assert.equal(SERVICES[5].title, 'AI Agents for Your Business');
+});
+
+test('PROJECTS includes all 3 live websites including Moments Away Guest House', () => {
+  assert.equal(PROJECTS.length, 3);
+  assert.equal(PROJECTS[2].name, 'Moments Away Guest House');
+  assert.equal(PROJECTS[2].url, 'https://moments-away-guest-house.vercel.app/');
+  for (const project of PROJECTS) {
+    assert.ok(project.name.length > 0);
+    assert.ok(project.type.length > 0);
+    assert.ok(project.url.startsWith('https://'));
+    assert.ok(project.description.length > 0);
+  }
 });
 
 test('PRICING_PLANS defines two once-off packages and two optional monthly plans', () => {

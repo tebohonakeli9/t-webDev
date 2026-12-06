@@ -121,12 +121,12 @@ export function WorkSection() {
             Real websites built for local businesses.
           </h2>
           <p className="mt-3 text-base sm:text-lg text-[#475569] leading-relaxed">
-            Explore live projects currently online. Click either card to open the full website in a new tab.
+            Explore live projects currently online. Click any card to open the full website in a new tab.
           </p>
         </div>
       </RevealOnScroll>
 
-      <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-7">
+      <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
         {PROJECTS.map((project, index) => (
           <ProjectCard key={project.url} project={project} index={index} />
         ))}

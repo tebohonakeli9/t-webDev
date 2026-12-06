@@ -101,6 +101,13 @@ export const PROJECTS: ProjectItem[] = [
     description:
       'A website for a physiotherapy practice in Bethal, Mpumalanga, designed for quick call and WhatsApp appointment contact on mobile.',
   },
+  {
+    name: 'Moments Away Guest House',
+    type: 'Self-Catering Guest House Website',
+    url: 'https://moments-away-guest-house.vercel.app/',
+    description:
+      'A website for a peaceful self-catering guest house near Bethal, Mpumalanga, showcasing 6 units, a categorised photo gallery, and direct WhatsApp booking.',
+  },
 ];
 
 export const PROCESS_STEPS: ProcessStep[] = [
