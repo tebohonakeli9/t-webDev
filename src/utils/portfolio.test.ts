@@ -123,12 +123,14 @@ test('SERVICES includes 6 cards ending with AI Agents for Your Business', () => 
   assert.equal(SERVICES[5].title, 'AI Agents for Your Business');
 });
 
-test('PROJECTS includes all 4 live websites including Lebakeng Guesthouse', () => {
-  assert.equal(PROJECTS.length, 4);
+test('PROJECTS includes all 5 live websites including Oupa Motors Auto Repair', () => {
+  assert.equal(PROJECTS.length, 5);
   assert.equal(PROJECTS[2].name, 'Moments Away Guest House');
   assert.equal(PROJECTS[2].url, 'https://moments-away-guest-house.vercel.app/');
   assert.equal(PROJECTS[3].name, 'Lebakeng Guesthouse');
   assert.equal(PROJECTS[3].url, 'https://lebakeng-guesthouse.vercel.app/');
+  assert.equal(PROJECTS[4].name, 'Oupa Motors Auto Repair');
+  assert.equal(PROJECTS[4].url, 'https://oupa-motors-auto-repair.vercel.app/');
   for (const project of PROJECTS) {
     assert.ok(project.name.length > 0);
     assert.ok(project.type.length > 0);

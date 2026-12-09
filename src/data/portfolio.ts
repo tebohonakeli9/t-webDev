@@ -115,6 +115,13 @@ export const PROJECTS: ProjectItem[] = [
     description:
       'A website for a guesthouse and student accommodation in Phuthaditjhaba, Free State, featuring picnic, chilling, and overnight options with WhatsApp booking.',
   },
+  {
+    name: 'Oupa Motors Auto Repair',
+    type: 'Auto Repair Workshop Website',
+    url: 'https://oupa-motors-auto-repair.vercel.app/',
+    description:
+      'A website for a motor repair workshop in Phuthaditjhaba, Free State, showcasing repair services, a workshop gallery, opening hours, and WhatsApp service booking.',
+  },
 ];
 
 export const PROCESS_STEPS: ProcessStep[] = [
