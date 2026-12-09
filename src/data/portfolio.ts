@@ -108,6 +108,13 @@ export const PROJECTS: ProjectItem[] = [
     description:
       'A website for a peaceful self-catering guest house near Bethal, Mpumalanga, showcasing 6 units, a categorised photo gallery, and direct WhatsApp booking.',
   },
+  {
+    name: 'Lebakeng Guesthouse',
+    type: 'Guesthouse & Student Accommodation Website',
+    url: 'https://lebakeng-guesthouse.vercel.app/',
+    description:
+      'A website for a guesthouse and student accommodation in Phuthaditjhaba, Free State, featuring picnic, chilling, and overnight options with WhatsApp booking.',
+  },
 ];
 
 export const PROCESS_STEPS: ProcessStep[] = [

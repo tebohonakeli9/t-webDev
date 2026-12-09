@@ -123,10 +123,12 @@ test('SERVICES includes 6 cards ending with AI Agents for Your Business', () => 
   assert.equal(SERVICES[5].title, 'AI Agents for Your Business');
 });
 
-test('PROJECTS includes all 3 live websites including Moments Away Guest House', () => {
-  assert.equal(PROJECTS.length, 3);
+test('PROJECTS includes all 4 live websites including Lebakeng Guesthouse', () => {
+  assert.equal(PROJECTS.length, 4);
   assert.equal(PROJECTS[2].name, 'Moments Away Guest House');
   assert.equal(PROJECTS[2].url, 'https://moments-away-guest-house.vercel.app/');
+  assert.equal(PROJECTS[3].name, 'Lebakeng Guesthouse');
+  assert.equal(PROJECTS[3].url, 'https://lebakeng-guesthouse.vercel.app/');
   for (const project of PROJECTS) {
     assert.ok(project.name.length > 0);
     assert.ok(project.type.length > 0);
@@ -191,4 +193,50 @@ test('servicesStackMath unfolds cards sequentially and keeps newest card in view
   const shiftAtEnd = computeServiceListShiftY(mockTargets, 600, 1);
   assert.equal(shiftAtStart, 0);
   assert.ok(shiftAtEnd < -500, 'list should shift upward on tall 1-col mobile stack');
+});
+
+import {
+  computeActiveProjectIndex,
+  computeCarouselCardPose,
+  computeDeltaToProject,
+  computeWorkCarouselAngle,
+  normalizeSignedAngle,
+} from './workCarouselMath';
+
+test('workCarouselMath maps scroll 0..1 across full 360 rotation with 1 upfront and rest behind', () => {
+  assert.equal(normalizeSignedAngle(270), -90);
+  assert.equal(normalizeSignedAngle(-270), 90);
+  assert.equal(computeWorkCarouselAngle(0), 0);
+  assert.equal(computeWorkCarouselAngle(0.5), 180);
+  assert.equal(computeWorkCarouselAngle(1), 360);
+
+  assert.equal(computeActiveProjectIndex(0, 4), 0);
+  assert.equal(computeActiveProjectIndex(90, 4), 1);
+  assert.equal(computeActiveProjectIndex(180, 4), 2);
+  assert.equal(computeActiveProjectIndex(270, 4), 3);
+  assert.equal(computeActiveProjectIndex(360, 4), 0);
+
+  // At angle 0, card 0 is upfront (highest zIndex, scale 1, x 0, y 0) while cards 1..3 sit behind
+  const frontPose = computeCarouselCardPose(0, 4, 0, 1100);
+  const rightPose = computeCarouselCardPose(1, 4, 0, 1100);
+  const backPose = computeCarouselCardPose(2, 4, 0, 1100);
+  const leftPose = computeCarouselCardPose(3, 4, 0, 1100);
+
+  assert.equal(frontPose.isFront, true);
+  assert.equal(frontPose.scale, 1);
+  assert.equal(frontPose.x, 0);
+  assert.equal(frontPose.zIndex, 100);
+
+  assert.equal(rightPose.isFront, false);
+  assert.equal(backPose.isFront, false);
+  assert.equal(leftPose.isFront, false);
+  assert.equal(frontPose.rotateY, 0);
+  assert.equal(rightPose.rotateY, 0);
+  assert.equal(leftPose.rotateY, 0);
+  assert.ok(rightPose.x > 0 && leftPose.x < 0);
+  assert.ok(backPose.y < frontPose.y, 'back card sits higher behind front card so it remains visible');
+  assert.ok(frontPose.zIndex > rightPose.zIndex && rightPose.zIndex > backPose.zIndex);
+
+  assert.equal(computeDeltaToProject(0, 3, 4), -90);
+  assert.equal(computeDeltaToProject(90, 2, 4), 90);
 });
