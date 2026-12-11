@@ -28,7 +28,7 @@ export const BRAND = {
   tagline: 'Websites that bring your business online.',
   role: 'Web developer and website designer',
   skills: ['HTML', 'CSS', 'JavaScript', 'Creative digital solutions'],
-  location: 'Witbank (eMalahleni), Mpumalanga, South Africa',
+  location: 'Witbank (eMalahleni), Mpumalanga & Qwa-Qwa, Free State, South Africa',
   serviceArea: 'Serving businesses across South Africa',
   about:
     "I'm a 3rd-year student at TUT, building websites for local businesses that don't have one yet.",
@@ -258,7 +258,7 @@ export const WHY_CHOOSE_ME: WhyChooseItem[] = [
   {
     title: 'Local',
     description:
-      'Based right here in Witbank (eMalahleni), Mpumalanga — working closely with local businesses across South Africa.',
+      'Based in Witbank (eMalahleni), Mpumalanga and Qwa-Qwa, Free State — working closely with local businesses across South Africa.',
   },
   {
     title: 'Fast',

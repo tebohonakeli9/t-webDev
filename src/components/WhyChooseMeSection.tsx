@@ -12,7 +12,7 @@ export function WhyChooseMeSection() {
           <div>
             <p className="text-sm font-semibold text-[#2563EB]">Why choose me</p>
             <h2 className="mt-2 font-heading text-3xl sm:text-4xl font-bold tracking-tight text-[#0F172A] text-balance">
-              Built with care in Witbank, for businesses across South Africa.
+              Built with care in Witbank, Mpumalanga and Qwa-Qwa, Free State, for businesses across South Africa.
             </h2>
 
             <div className="mt-6 card-surface p-6 sm:p-7 border border-slate-100">
