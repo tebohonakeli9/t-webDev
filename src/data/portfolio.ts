@@ -122,6 +122,13 @@ export const PROJECTS: ProjectItem[] = [
     description:
       'A website for a motor repair workshop in Phuthaditjhaba, Free State, showcasing repair services, a workshop gallery, opening hours, and WhatsApp service booking.',
   },
+  {
+    name: 'TKM Building & Renovation',
+    type: 'Construction & Renovation Website',
+    url: 'https://tkm-building-renovation.vercel.app/',
+    description:
+      'A website for a building and renovation company in Phuthaditjhaba (QwaQwa), Free State, showcasing trades like bricklaying, roofing, and tiling with WhatsApp quotes.',
+  },
 ];
 
 export const PROCESS_STEPS: ProcessStep[] = [
